@@ -15,14 +15,14 @@ public final class BridgeConfig {
                 .define("defaultMode", "overlay");
         RULES = b.comment("Reglas: Texto=modo. Gana la primera coincidencia.")
                 .defineList("rules", List.of(
-                        "io.redspace.ironsspellbooks.render.EnergySwirlLayer=overlay",
-                        "io.redspace.ironsspellbooks.render.EchoingStrikesHologramLayer=overlay",
-                        "io.redspace.ironsspellbooks.render.SpellTargetingLayer=overlay",
-                        "io.redspace.ironsspellbooks.render.ChargeSpellLayer=overlay",
+                        "io.redspace.ironsspellbooks.render.EnergySwirlLayer=overlay-skin",
+                        "io.redspace.ironsspellbooks.render.EchoingStrikesHologramLayer=overlay-skin",
+                        "io.redspace.ironsspellbooks.render.SpellTargetingLayer=overlay-skin",
+                        "io.redspace.ironsspellbooks.render.ChargeSpellLayer=overlay-skin",
                         "io.redspace.ironsspellbooks.render.GlowingEyesLayer=joint;Head",
-                        "com.tiago.antimagic.client.renderer.DemonicSkinLayer=overlay",
+                        "com.tiago.antimagic.client.renderer.DemonicSkinLayer=overlay-skin",
                         "com.tiago.antimagic.client.renderer.HornLayer=joint;Head",
-                        "com.tiago.antimagic.client.renderer.DemonicAssimilationLayer=overlay"
+                        "com.tiago.antimagic.client.renderer.DemonicAssimilationLayer=overlay-skin"
                 ), o -> o instanceof String);
         IGNORED = b.comment("Paquetes/clases que nunca se tocan.")
                 .defineList("ignoredPrefixes", List.of("net.minecraft.", "net.minecraftforge.",
