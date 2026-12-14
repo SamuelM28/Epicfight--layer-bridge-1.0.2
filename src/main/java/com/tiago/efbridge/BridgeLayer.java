@@ -74,7 +74,7 @@ public class BridgeLayer extends PatchedLayer<LivingEntity,LivingEntityPatch<Liv
         callVanilla(layer,new PoseStack(),cap,light,entity,ageInTicks,netHeadYaw,headPitch,partialTick);
         if(cap.captures.isEmpty())return;
         List<SkinnedMesh> meshes=new ArrayList<>();
-        if(useSkinMesh){Object m=((AssetAccessor)playerRenderer.getMeshProvider((LivingEntityPatch)patch)).get();if(m instanceof SkinnedMesh sm)meshes.add(sm);}
+        if(useSkinMesh){Object m=((AssetAccessor)((PPlayerRenderer)playerRenderer).getMeshProvider(patch)).get();if(m instanceof SkinnedMesh sm)meshes.add(sm);}
         else{meshes.add(Meshes.HELMET.get());meshes.add(Meshes.CHESTPLATE.get());meshes.add(Meshes.LEGGINS.get());meshes.add(Meshes.BOOTS.get());}
         for(SkinnedMesh mesh:meshes){
             if(mesh==null)continue;mesh.initialize();
