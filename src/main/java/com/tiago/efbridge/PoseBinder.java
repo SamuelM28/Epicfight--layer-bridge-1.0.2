@@ -43,8 +43,8 @@ public final class PoseBinder {
     private static int jointId(Armature a,String n){try{if(!a.hasJoint(n))return -1;Joint j=a.searchJointByName(n);return j==null?-1:j.getId();}catch(RuntimeException e){return -1;}}
     private static void bindPart(ModelPart part,Joint joint,OpenMatrix4f skinning){
         if(joint==null||skinning==null)return;
-        OpenMatrix4f bindGlobal=OpenMatrix4f.invert(joint.getToOrigin(),null);if(bindGlobal==null)return;
-        OpenMatrix4f animated=OpenMatrix4f.mul(skinning,bindGlobal,null);if(animated==null)return;
+        OpenMatrix4f bindGlobal=OpenMatrix4f.invert(joint.getToOrigin(),new OpenMatrix4f());if(bindGlobal==null)return;
+        OpenMatrix4f animated=OpenMatrix4f.mul(skinning,bindGlobal,new OpenMatrix4f());if(animated==null)return;
         part.setPos(-animated.m30*16.0F,24.0F-animated.m31*16.0F,animated.m32*16.0F);
         OpenMatrix4f rotation=animated.removeScale();
         Matrix3f r=new Matrix3f(rotation.m00,rotation.m01,rotation.m02,rotation.m10,rotation.m11,rotation.m12,rotation.m20,rotation.m21,rotation.m22);
