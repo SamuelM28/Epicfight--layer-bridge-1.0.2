@@ -20,6 +20,7 @@ import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.api.utils.math.Vec3f;
 import yesman.epicfight.client.renderer.patched.entity.PPlayerRenderer;
+import yesman.epicfight.client.world.capabilites.entitypatch.player.AbstractClientPlayerPatch;
 import yesman.epicfight.client.renderer.patched.layer.PatchedLayer;
 import yesman.epicfight.client.renderer.patched.layer.RenderOriginalModelLayer;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
@@ -74,7 +75,12 @@ public class BridgeLayer extends PatchedLayer<LivingEntity,LivingEntityPatch<Liv
         callVanilla(layer,new PoseStack(),cap,light,entity,ageInTicks,netHeadYaw,headPitch,partialTick);
         if(cap.captures.isEmpty())return;
         List<SkinnedMesh> meshes=new ArrayList<>();
-        if(useSkinMesh){Object m=((AssetAccessor)((PPlayerRenderer)playerRenderer).getMeshProvider(patch)).get();if(m instanceof SkinnedMesh sm)meshes.add(sm);}
+        if(useSkinMesh){
+            if(!(entity instanceof net.minecraft.client.player.AbstractClientPlayer))return;
+            AbstractClientPlayerPatch playerPatch=(AbstractClientPlayerPatch)(Object)patch;
+            Object m=((AssetAccessor)((PPlayerRenderer)playerRenderer).getMeshProvider(playerPatch)).get();
+            if(m instanceof SkinnedMesh sm)meshes.add(sm);
+        }
         else{meshes.add(Meshes.HELMET.get());meshes.add(Meshes.CHESTPLATE.get());meshes.add(Meshes.LEGGINS.get());meshes.add(Meshes.BOOTS.get());}
         for(SkinnedMesh mesh:meshes){
             if(mesh==null)continue;mesh.initialize();
