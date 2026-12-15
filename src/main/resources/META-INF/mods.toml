@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="epicfight_layer_bridge"
+version="${version}"
+displayName="Epic Fight Layer Bridge"
+authors="Tiago"
+description='''Hace que las capas de render de otros mods (energy swirl, piel, alas, cuernos, etc.) se dibujen correctamente en el modo combate de Epic Fight.'''
+
+[[dependencies.epicfight_layer_bridge]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.4.0,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.epicfight_layer_bridge]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.epicfight_layer_bridge]]
+    modId="epicfight"
+    mandatory=true
+    versionRange="[20.14.17,)"
+    ordering="AFTER"
+    side="CLIENT"
