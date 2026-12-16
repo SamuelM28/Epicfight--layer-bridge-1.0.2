@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-version = '1.2.0'
+version = '1.4.0'
 group = 'com.tiago.efbridge'
 base { archivesName = 'epicfight_layer_bridge-1.20.1' }
 
