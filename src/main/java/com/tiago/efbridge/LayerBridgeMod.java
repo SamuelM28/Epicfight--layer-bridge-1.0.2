@@ -19,7 +19,7 @@ public class LayerBridgeMod {
                 () -> new IExtensionPoint.DisplayTest(() -> NetworkConstants.IGNORESERVERONLY, (a, b) -> true));
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-            ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, BridgeConfig.SPEC, "epicfight_layer_bridge-client-1.2.toml");
+            ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, BridgeConfig.SPEC, "epicfight_layer_bridge-client-1.4.toml");
             FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientInit::onModifyRenderers);
         });
     }
